@@ -1,6 +1,6 @@
 id=vendor_feature_bridge
 name=Vendor Feature Bridge
-version=v5.0.0
-versionCode=500
+version=v5.0.1
+versionCode=501
 author=BujuHackTosh
-description=Adds a curated set of vendor feature declarations for Android app compatibility. Feature declarations do not provide missing hardware, services, libraries, or certification.
+description=Preserves the broad vendor feature XML collection with Essential and Yota declarations removed.
