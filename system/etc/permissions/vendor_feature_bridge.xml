@@ -3,7 +3,6 @@
     <feature name="com.yandex.software.yphone" />
     <feature name="com.pixavi.feature.PIXAVI_ENHANCEMENT" />
     <feature name="com.sprint.internal.LauncherFacade" />
-    <feature name="com.yotadevices.feature.API_YD201_005" />
     <feature name="com.zui.camera" />
     <feature name="com.zui.dual.vibrator" />
     <feature name="com.zui.gaming.bar" />
@@ -11,7 +10,6 @@
     <feature name="com.cisco.anyconnect.permissions.universal" />
     <feature name="com.cisco.permissions.universal" />
     <feature name="com.codeaurora.snapcam" />
-    <feature name="com.essential.feature.ESSENTIAL_EXPERIENCE" />
     <feature name="amazon.alexa.modeswitch" />
     <feature name="amazon.dolby_dax" />
     <feature name="amazon.hardware.voicedsp" />
