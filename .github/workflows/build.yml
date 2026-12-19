@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate module metadata and XML
+      - name: Validate module metadata and all permissions XML files
         run: |
           python3 - <<'PY'
           import pathlib, re, xml.etree.ElementTree as ET
@@ -31,20 +31,31 @@ jobs:
           assert not missing, f"Missing module.prop keys: {sorted(missing)}"
           assert props["id"] == "vendor_feature_bridge"
           assert re.fullmatch(r"[a-zA-Z0-9._-]+", props["id"])
-          xml_path = root / "system/etc/permissions/vendor_feature_bridge.xml"
-          xml = ET.parse(xml_path).getroot()
-          assert xml.tag == "permissions", f"Unexpected XML root: {xml.tag}"
-          features = [node.attrib.get("name") for node in xml.findall("feature")]
+
+          xml_files = sorted((root / "system/etc/permissions").glob("*.xml"))
+          assert xml_files, "No permissions XML files found"
+          for path in xml_files:
+              ET.parse(path)
+
+          bridge = ET.parse(root / "system/etc/permissions/vendor_feature_bridge.xml").getroot()
+          assert bridge.tag == "permissions", f"Unexpected XML root: {bridge.tag}"
+          features = [node.attrib.get("name") for node in bridge.findall("feature")]
           assert features and all(features), "Empty feature list or feature name"
           assert len(features) == len(set(features)), "Duplicate feature declarations"
+
+          forbidden = ("essential", "yotadevices", "yota")
+          for path in xml_files:
+              content = path.read_text(encoding="utf-8").lower()
+              assert not any(term in content for term in forbidden), f"Forbidden Essential/Yota reference in {path}"
+
           assert not list(root.rglob("*.apk")), "Unexpected APK bundled"
-          print(f"Validated {len(features)} feature declarations.")
+          print(f"Validated {len(xml_files)} permissions XML files and {len(features)} consolidated feature declarations.")
           PY
 
       - name: Build flashable ZIP
         run: |
           mkdir -p dist
-          zip -r "dist/vendor-feature-bridge-$(grep '^version=' module.prop | cut -d= -f2).zip"             module.prop customize.sh system META-INF README.md changelog.md
+          zip -r "dist/vendor-feature-bridge-$(grep '^version=' module.prop | cut -d= -f2).zip" module.prop customize.sh system META-INF README.md changelog.md
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
