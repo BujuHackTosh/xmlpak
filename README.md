@@ -1,19 +1,51 @@
-# **xmlpak – a road to vendor apps**
-## Description
-This module enables you to download and install vendor apps from Google Play. Their compatibility is not guaranteed.
+# xmlpak – a road to vendor apps
 
-What vendors are supported?
+This is an experimental Android 17 compatibility branch of xmlpak. It preserves the upstream vendor feature XML declarations; it does **not** turn the device into another manufacturer's device or provide missing vendor frameworks, libraries, services, or hardware.
 
-HTC, OnePlus, Essential, Asus, Nokia/HMD Global, Google (lens, dialer, launcher, Daydream, maybe something else), Motorola, BlackBerry, Nextbit, BQ, Sony, Samsung, Cyanogen, Razer, NVIDIA, Acer, Microsoft.
+## What this module does
+
+The module adds vendor-specific feature and permission XML declarations under `/system/etc/permissions`. Android's Package Manager can use these declarations when evaluating application requirements and Google Play compatibility.
+
+**A feature declaration is only a compatibility hint.** It does not implement the feature. Applications may install and still fail at runtime.
 
 ## Requirements
-- Magisk
-## Instructions
-**First installation of the module will result in Play Store data reset.** If you disabled automtic app updates, keep this in mind.
 
-After reboot, wait. Or not. Play Store often isn't too hasty in terms of compatibility detection. If you want to be quicker and don't want to say something about not working module, reset Play Store and Play Store Services data + reboot again. And if you are somehow on Marshmallow, you may even need to wipe the whole data.
-## Links
-[Module XDA Forum Thread](https://forum.xda-developers.com/apps/magisk/module-xmlpak-install-vendor-apps-t3701604 "Module official XDA thread")
+- A current Magisk release with module support.
+- A bootable Android 17 ROM.
+- A recovery or boot-image backup and a way to disable/remove Magisk modules if the device fails to boot.
 
-[Latest stable Magisk](https://forum.xda-developers.com/apps/magisk/official-magisk-v7-universal-systemless-t3473445)
+KernelSU/APatch support is not claimed or tested by this branch.
 
+## Android 17 status
+
+This branch is an initial compatibility-maintenance baseline, **not a verified Android 17 certification**. The XML declarations have been retained rather than indiscriminately rewritten. Android 17 compatibility must be established on a real Android 17 device by checking:
+
+1. The module installs and mounts successfully.
+2. Android boots without Package Manager errors.
+3. The declared features appear in `pm list features`.
+4. Play Store refreshes its device catalogue and exposes the intended apps.
+5. Each installed vendor app launches and its required functions work.
+
+Do not assume that a successful install means every vendor app works.
+
+## Installation and rollback
+
+1. Keep a copy of your current boot image and a known-good recovery/disable route.
+2. Install the ZIP using the Magisk app's Modules installer.
+3. Reboot and check Magisk's module status and Android logs.
+4. If Android boot or core services misbehave, disable the module from Magisk safe mode/recovery or remove its module directory from `/data/adb/modules/xmlpak`, then reboot.
+
+The original module's first-install Play Store data reset behaviour may apply depending on the installer path. Back up anything important and expect Play Store to refresh its catalogue. Avoid clearing Google Play Services data unless troubleshooting demonstrates it is necessary.
+
+## Known limitations and risks
+
+- False feature declarations can cause incompatible apps to be offered.
+- Vendor applications may depend on proprietary services, libraries, privileged permissions, signatures, or hardware absent from the device.
+- Play Store availability is not the same as Play Integrity or device certification.
+- Other modules that modify the same permissions directory may conflict.
+- Google Play may take time to refresh compatibility information.
+- This branch has not been tested on physical Android 17 hardware; report device model, ROM build, Magisk version, logs, and the exact app tested when reporting issues.
+
+## Upstream
+
+Original project: https://github.com/Magisk-Modules-Repo/xmlpak
