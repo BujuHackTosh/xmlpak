@@ -1,34 +1,34 @@
 # Vendor Feature Bridge
 
-**A Magisk module for declaring selected vendor software features.**
+**A systemless Android root module that exposes a broad collection of vendor feature declarations.**
 
-Vendor Feature Bridge is a maintained successor to the original xmlpak concept. It installs one Android permissions XML file containing a deduplicated set of vendor feature declarations. Android's Package Manager can then expose those declarations to apps that check for them.
+Vendor Feature Bridge retains the original xmlpak collection of vendor and device feature XML files. It also includes a consolidated `vendor_feature_bridge.xml` declaration file. The manufacturer-specific XML files are intentionally retained; only the Essential and Yota declarations/files have been removed.
 
 ## What this module does
 
-- Installs `vendor_feature_bridge.xml` into `/system/etc/permissions/` through Magisk's systemless module mount.
-- Declares a curated list of vendor software feature names.
-- Uses a unique module ID: `vendor_feature_bridge`.
-- Keeps the system partition untouched and can be disabled or removed from the Magisk app.
+- Installs the included XML files under `/system/etc/permissions/` through the root manager's systemless module mount.
+- Exposes static feature and permission/library declarations to Android's Package Manager where those XML files are successfully mounted and parsed.
+- Retains the broad original collection rather than limiting it to OnePlus declarations.
+- Uses the module ID `vendor_feature_bridge`.
 
 ## What it does not do
 
-A feature declaration is only a claim made to Package Manager. It does **not** install vendor applications, proprietary libraries, frameworks, services, drivers, firmware, codecs, hardware, or vendor-specific APIs. An app may appear in Google Play and still fail to install, launch, or work correctly.
+A feature declaration is only metadata read by Android. It does **not** install vendor applications, proprietary libraries, frameworks, services, drivers, firmware, codecs, hardware, or vendor-specific APIs. A declaration can cause an app to believe a capability exists even when the required implementation is absent. Some XML files may reference libraries that are not present on the device; those references do not supply the missing library.
 
 It does not bypass Play Integrity, device certification, account restrictions, regional restrictions, or server-side compatibility checks.
 
 ## Compatibility
 
-- Root manager: Magisk with flashable module ZIP support.
+- Root manager: designed for Magisk-compatible module installers, including KernelSU/KernelSU-Next where their module compatibility layer is enabled.
 - Android: intended for modern Android releases, including Android 17 (API 37); real-device validation is still required.
-- Other root managers: not officially supported or tested.
+- Device: not limited to OnePlus. The collection contains declarations originating from multiple manufacturers.
 
-Android 17 support here means the module uses the standard systemless permissions XML location and a simple, static feature-declaration file. It is not a claim that every listed feature or dependent app works on every Android 17 device.
+Successful installation does not by itself prove that the module's systemless overlay is active. Verify the module is enabled in the root manager, then check the effective permissions directory and Package Manager feature list after reboot.
 
 ## Installation
 
-1. Download the ZIP from the repository's Releases page.
-2. In Magisk, choose **Modules → Install from storage** and select the ZIP.
+1. Download the ZIP from the repository's Releases page or the Actions build artifact.
+2. Install it using the module-installation interface in Magisk or a compatible root manager.
 3. Reboot.
 4. Check the exposed feature list with:
 
@@ -36,23 +36,23 @@ Android 17 support here means the module uses the standard systemless permission
    adb shell pm list features
    ```
 
-5. Test the target app itself. A listed feature is not proof that the app's dependencies are present.
+5. Confirm the module overlay is active and test the target app itself. A listed feature is not proof that the app's dependencies are present.
 
 ## Removal / recovery
 
-Disable **Vendor Feature Bridge** in Magisk and reboot, or uninstall it from Magisk. If Android fails to boot, use Magisk's module-disable/recovery procedure for your root setup. The module is systemless; removing it restores the previous feature list after reboot.
+Disable **Vendor Feature Bridge** in your root manager and reboot, or uninstall it from the root manager. If Android fails to boot, use the root manager's module-disable/recovery procedure. The module is systemless; removing it should restore the previous feature declarations after reboot.
 
 ## Known limitations and risks
 
 - False-positive feature declarations can cause an app to offer functionality that the device cannot actually provide.
 - Some apps check additional properties, signatures, services, libraries, hardware, or server-side allowlists.
-- Other modules may declare the same features. Duplicate names are avoided within this module but cannot be controlled across modules.
+- Some XML declarations may duplicate features supplied by Android or another module.
 - Android vendor feature names are not universal API guarantees.
 - The module has not been certified across all Android 17 builds or devices.
 
 ## Build from source
 
-The GitHub Actions workflow validates the XML, checks for duplicate feature names, and packages the module as a flashable ZIP. The ZIP is produced as a workflow artifact and attached to tagged releases.
+The GitHub Actions workflow validates module metadata, parses every permissions XML file, checks the consolidated feature list for duplicate names, and rejects Essential/Yota declarations. It then packages the module as a flashable ZIP. The ZIP is produced as a workflow artifact and attached to tagged releases.
 
 ## Credits
 
