@@ -1,10 +1,13 @@
 # Changelog
 
-## 5.0.0
-- Rewritten as Vendor Feature Bridge.
-- Changed the module ID to `vendor_feature_bridge`.
-- Migrated the feature declarations to the standard `<permissions>` XML root.
-- Removed the duplicate Yota feature declaration.
-- Added installer sanity checks and automated XML/ZIP validation.
-- Added Android 17 (API 37) as an intended compatibility target; device validation remains required.
-- Removed the obsolete upstream updater metadata.
+## v5.0.1
+- Removed Essential feature declarations and the obsolete Essential library declaration file.
+- Removed the Yota feature declaration.
+- Kept the remaining vendor XML collection intact.
+- Updated documentation to describe the actual multi-XML module layout and systemless mount verification.
+- Strengthened CI validation to parse every permissions XML and reject Essential/Yota references.
+
+## v5.0.0
+- Rebranded xmlpak as Vendor Feature Bridge.
+- Added module metadata, installer checks, documentation, and automated ZIP packaging.
+- Added a consolidated vendor feature declaration XML.
