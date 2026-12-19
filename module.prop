@@ -1,7 +1,6 @@
-id=xmlpak
-name=xmlpak – a road to vendor apps
-version=v4.5
-versionCode=45
-author=RKBDI, Tadi (j1505243 at xda)
-description=This module enables you to download and install vendor apps from Google Play. Compatibility is not guaranteed.
-updateJson=https://raw.githubusercontent.com/Magisk-Modules-Repo/xmlpak/master/updater.json
+id=vendor_feature_bridge
+name=Vendor Feature Bridge
+version=v5.0.0
+versionCode=500
+author=BujuHackTosh
+description=Adds a curated set of vendor feature declarations for Android app compatibility. Feature declarations do not provide missing hardware, services, libraries, or certification.
